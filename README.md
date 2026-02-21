@@ -55,5 +55,4 @@ The success of the system is measured primarily by **Recall**. In a banking envi
 
 Refer to `notebooks/analysis.ipynb` for detailed experimentation logs, featuring comparisons with Logistic Regression and Random Forest models.
 
-## Author
 [Sai Buvanesh](https://github.com/saibuvanesh)
