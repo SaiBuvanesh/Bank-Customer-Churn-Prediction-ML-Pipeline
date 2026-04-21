@@ -45,6 +45,13 @@ st.markdown("""
         color: #666666;
         margin-bottom: 30px;
     }
+    .insight-card {
+        padding: 15px;
+        border-radius: 8px;
+        background-color: #E8F0FE;
+        border-left: 4px solid #1A73E8;
+        margin-top: 10px;
+    }
     </style>
 """, unsafe_allow_html=True)
 
@@ -70,10 +77,13 @@ if predictor is None or predictor.model is None:
     st.error("Model artifacts not found. Please ensure 'models/' directory contains trained .pkl files.")
     st.stop()
 
-# --- SIDEBAR: INFO ---
+# --- SIDEBAR: SETTINGS & INFO ---
+st.sidebar.header("Financial Settings")
+avg_clv = st.sidebar.slider("Avg. Customer Value ($)", 100, 10000, 2500, help="Estimated revenue value per customer.")
+
+st.sidebar.divider()
 st.sidebar.header("System Status")
 st.sidebar.info(f"Model: {predictor.model.__class__.__name__}")
-st.sidebar.divider()
 st.sidebar.write("This system identifies high-risk customers based on behavioral patterns and demographic factors.")
 
 # --- MAIN CONTENT: PREDICTOR ---
@@ -153,8 +163,10 @@ with tab1:
                 st.success(f"Risk Level: {result['churn_risk']} (Low)")
             elif prob < 0.7:
                 st.warning(f"Risk Level: {result['churn_risk']} (Medium)")
+                st.markdown(f'<div class="insight-card"><b>Financial Insight:</b> Potential revenue at risk is <b>${avg_clv:,.0f}</b>. Outreach recommended.</div>', unsafe_allow_html=True)
             else:
                 st.error(f"Risk Level: {result['churn_risk']} (High)")
+                st.markdown(f'<div class="insight-card"><b>Financial Insight:</b> High probability of losing <b>${avg_clv:,.0f}</b>. Priority intervention required.</div>', unsafe_allow_html=True)
             
             st.info("**Recommendation:** " + 
                     ("Standard retention." if prob < 0.3 else 
@@ -173,10 +185,14 @@ with tab2:
             results = predictor.predict_batch(data, return_proba=True)
             
             high_risk = results[results['churn_risk'] == 'High']
+            total_value = len(high_risk) * avg_clv
+            
             st.write("### Preview of Results")
             st.dataframe(results[['churn_label', 'churn_probability', 'churn_risk']].head(10))
             
-            st.metric("Total High Risk Customers", len(high_risk))
+            m_col1, m_col2 = st.columns(2)
+            m_col1.metric("Total High Risk Customers", len(high_risk))
+            m_col2.metric("Total Revenue at Risk", f"${total_value:,.0f}")
             
             csv = results.to_csv(index=False).encode('utf-8')
             st.download_button("Download Full Report", data=csv, file_name="retention_results.csv", mime="text/csv")
