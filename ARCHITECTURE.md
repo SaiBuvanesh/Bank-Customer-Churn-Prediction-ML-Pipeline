@@ -8,11 +8,11 @@ Detailed overview of the system design, data pipeline, and model logic.
 3. **Training**: We utilize **XGBoost** for its gradient boosting efficiency. To address the class imbalance, **SMOTE** is implemented during the training phase to synthetically generate minority class samples.
 4. **Interface**: A Streamlit-based dashboard provides an interactive UI for single-point and batch inference.
 
-## Logic Implementation (`core/`)
-- `preprocess.py`: Manages the data pipeline, including `MinMaxScaler` for normalization and one-hot encoding for categorical variables.
-- `model.py`: Implements the `ChurnPredictor` and `ChurnModelTrainer` classes. It handles model training, evaluation, and serialization (.pkl).
-- `biz_metrics.py`: Contains logic for calculating Business ROI, churn risk levels (Low, Medium, High), and estimated cost savings from retention campaigns.
-- `monitoring.py`: Integrates Evidently for data drift detection and quality monitoring.
+## Logic Implementation (core/)
+- preprocess.py: Manages the data pipeline, including MinMaxScaler for normalization and one-hot encoding for categorical variables.
+- model.py: Implements the ChurnPredictor and ChurnModelTrainer classes. It handles model training, evaluation, and serialization (.pkl).
+- biz_metrics.py: Contains logic for calculating Business ROI, churn risk levels (Low, Medium, High), and estimated cost savings from retention campaigns.
+- monitoring.py: Integrates Evidently for data drift detection and quality monitoring.
 
 ## Success Metric & Rationale
 We prioritize **Recall** as the success metric.

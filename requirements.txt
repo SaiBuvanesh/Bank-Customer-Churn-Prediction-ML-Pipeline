@@ -9,3 +9,4 @@ plotly>=5.18.0
 evidently>=0.4.14
 loguru>=0.7.2
 pytest>=7.4.3
+seaborn>=0.12.2
