@@ -10,7 +10,7 @@
 
 - `CLIENTNUM` > Client number, Unique identifier for the customer holding the account.
 - `Attrition_Flag` > Internal event (customer activity) variable - if the account is closed then 1 else 0.
-- `Customer_Age` > Demographic variable - Customer’s Age in Years.
+- `Customer_Age` > Demographic variable - Customer's Age in Years.
 - `Gender` - Demographic variable - M=Male, F=Female.
 - `Dependent_count` > Demographic variable - Number of dependents. Number of dependents a user has. That is, how many people are dependent on a credit card user for financial support. A higher count tells us that the expenditures can be high.
 - `Education_Level` > Demographic variable - Educational Qualification of the account holder (example: high school, college graduate, etc.).

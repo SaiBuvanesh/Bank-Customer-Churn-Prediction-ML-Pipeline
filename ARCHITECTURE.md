@@ -6,7 +6,7 @@ Detailed overview of the system design, data pipeline, and model logic.
 1. **Raw Data**: The system ingests `BankChurners.csv`.
 2. **Preprocessing**: Data cleaning includes dropping non-predictive identifiers (CLIENTNUM), mode imputation for 'Unknown' categorical values, and feature encoding.
 3. **Training**: We utilize **XGBoost** for its gradient boosting efficiency. To address the class imbalance, **SMOTE** is implemented during the training phase to synthetically generate minority class samples.
-4. **Interface**: A Streamlit-based dashboard provides an interactive UI for single-point and batch inference.
+4. **Interface**: A Streamlit-based dashboard provides an interactive UI for single-point and batch inference, including automated financial value modeling.
 
 ## Logic Implementation (core/)
 - preprocess.py: Manages the data pipeline, including MinMaxScaler for normalization and one-hot encoding for categorical variables.
