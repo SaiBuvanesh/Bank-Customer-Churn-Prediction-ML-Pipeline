@@ -6,7 +6,8 @@ An end-to-end machine learning pipeline designed to predict customer attrition i
 Customer churn is a significant business challenge. This system identifies high-risk customers based on demographic and transaction data insights, enabling proactive retention strategies. It includes a complete data processing pipeline, model training scripts, and an interactive Streamlit dashboard.
 
 ## Project Demo
-Check out the [Chrun Project Demo.mp4](Chrun%20Project%20Demo.mp4) for a visual walkthrough of the system.
+- **Live Application:** [Streamlit Dashboard](https://bank-customer-churn-prediction-ml-pipeline.streamlit.app/)
+- **Video Walkthrough:** [Chrun Project Demo.mp4](Chrun%20Project%20Demo.mp4)
 
 ## Technical Tech Stack
 - **Language:** Python 3.8+
